@@ -1,65 +1,177 @@
-
 # FaceGuard – AI Lip-Touch Detection System
+# 撕嘴皮偵測提醒器
 
-## Project Introduction
+## 1. 課程基本資料
 
-FaceGuard is a webcam-based detection system designed to help users become aware of unconscious lip-touching habits.
+- **課號：** BA5077
+- **課程名稱：** AIoT產品發展實作
+- **學號：** 113108003
+- **姓名：** 方於
+- **指導老師：** 劉書銘
 
-Using computer vision, the system detects hand movements near the lips and provides visual and audio reminders when fingertips get too close.
+---
 
-## Motivation
+## 2. 專案介紹（Project Introduction）
 
-Many people unconsciously touch or pick at their lips without noticing. FaceGuard aims to help users become more aware of this behavior through real-time detection and reminders.
+FaceGuard 是一個結合人工智慧與電腦視覺技術的即時撕嘴皮偵測提醒器。
 
-## Features
+本專案透過電腦鏡頭擷取使用者的即時影像，運用 MediaPipe 偵測手部與臉部的特徵點，並計算手指與嘴唇之間的距離。當偵測到手指靠近嘴唇時，系統便會顯示警告訊息並播放提醒音效。
 
-- Real-time webcam detection
-- Hand landmark detection
-- Face and lip landmark detection
-- Distance-based warning system
-- Visual and audio reminders
+希望透過這項技術，幫助使用者察覺自己不自覺觸碰或摳嘴唇的習慣，進而提升自我覺察。
 
-## Technologies
+## 3. 專案動機（Motivation）
 
-- Python
-- OpenCV
-- MediaPipe
-- Pygame
+有時候人在專注、思考或感到無聊時，可能會不自覺地用手觸碰嘴唇，甚至反覆摳嘴唇，卻沒有即時察覺自己的動作。
 
-## Project Structure
+因此，我希望運用 AI 與電腦視覺技術，設計一個能夠即時偵測手部動作並給予提醒的系統。
 
-```text
-FaceGuard/
-├── main.py
-├── detection.py
-├── warning.wav
-├── models/
-│   ├── hand_landmarker.task
-│   └── face_landmarker.task
-└── README.md
-```
+FaceGuard 的目標不是限制使用者的行為，而是透過即時回饋，幫助使用者增加對自身習慣的注意。
 
-## How to Run
+## 4. 系統功能（Features）
 
-1. Install Python.
-2. Install the required packages:
+- **即時影像偵測：** 使用 Webcam 擷取使用者影像。
+- **手部特徵點辨識：** 使用 MediaPipe Hand Landmarker 偵測手部 21 個特徵點。
+- **臉部特徵點辨識：** 使用 MediaPipe Face Landmarker 定位臉部及嘴唇周圍的特徵點。
+- **距離計算：** 計算手指指尖與嘴唇中心之間的距離。
+- **視覺警告：** 當手指進入設定的警戒範圍時，畫面顯示警告文字。
+- **聲音提醒：** 偵測到手指靠近嘴唇時，播放提醒音效。
+
+## 5. 使用技術（Technologies）
+
+| 技術 | 用途 |
+|---|---|
+| Python | 主要程式開發語言 |
+| OpenCV | Webcam 影像擷取與畫面處理 |
+| MediaPipe | 手部及臉部特徵點偵測 |
+| NumPy | 特徵點座標及距離運算 |
+| Pygame | 播放提醒音效 |
+
+### AI 技術原理
+
+本專案使用 MediaPipe 提供的預訓練模型進行即時特徵點偵測。
+
+1. 透過 Hand Landmarker 找出手部的 21 個特徵點。
+2. 透過 Face Landmarker 找出臉部及嘴唇周圍的特徵點。
+3. 擷取手指指尖及嘴唇中心的座標。
+4. 計算兩者之間的歐幾里得距離。
+5. 當距離小於設定的警戒值時，啟動視覺及聲音提醒。
+
+本系統主要使用 AI 模型進行特徵點辨識，再結合程式邏輯完成距離判斷與提醒，並非自行訓練新的 AI 模型。
+
+## 6. 執行方式（How to Run）
+
+### 環境需求
+
+- Python 3.13
+- Webcam
+- Windows 作業系統
+
+### 安裝套件
 
 ```bash
 pip install opencv-python mediapipe==0.10.35 numpy pygame
 ```
 
-3. Run the program:
+### 執行程式
 
 ```bash
 python main.py
 ```
 
-4. Allow webcam access when prompted.
+執行後，請允許程式使用電腦鏡頭。
 
-## Note
+當手指靠近嘴唇時，畫面會出現警告文字，並播放提醒音效。
 
-FaceGuard is a personal awareness and reminder project. It is not a medical diagnostic or treatment tool.
+按下鍵盤 `q` 即可結束程式。
+
+### 專案檔案結構
+
+```text
+FaceGuard/
+│
+├── main.py
+├── detection.py
+├── warning.wav
+├── README.md
+│
+├── models/
+│   ├── hand_landmarker.task
+│   └── face_landmarker.task
+│
+└── evidence/
+```
+
+## 7. 成果證據（Evidence）
+
+本專案透過實際 Webcam 進行即時測試，並以畫面截圖記錄系統的運作成果。
+
+預計提供以下成果證據：
+
+1. **系統執行畫面：** 展示 FaceGuard 開啟 Webcam 後的即時偵測介面。
+2. **手部偵測結果：** 展示系統辨識手部特徵點的畫面。
+3. **嘴唇觸碰警告：** 展示手指靠近嘴唇時，系統顯示警告文字的畫面。
+4. **聲音提醒：** 展示系統觸發提醒音效的測試成果。
+
+相關截圖與展示影片將放置於 `evidence/` 資料夾。
+
+## 8. 與課程內容的關聯（Course Relevance）
+
+本專案符合 AIoT產品發展實作課程中，將人工智慧技術應用於實際生活問題的核心概念。
+
+透過本次專案，我將 AI 電腦視覺技術應用於個人生活習慣的偵測，整合 Webcam、MediaPipe、Python 及即時提醒功能，完成一個具有實際應用情境的 AI 系統。
+
+在開發過程中，我也從單純的程式撰寫，進一步思考如何將使用者需求轉化為產品功能，包含影像輸入、AI 辨識、資料處理、條件判斷及使用者回饋等完整流程。
+
+未來也可以延伸至其他習慣偵測應用，例如姿勢提醒、手部動作偵測及其他日常行為的自我覺察工具。
+
+## 9. 開發過程與學習心得（Reflection）
+
+### 遇到的問題與解決方法
+
+**1. MediaPipe 版本相容性問題**
+
+開發初期，我遇到 MediaPipe 不同版本之間 API 使用方式不同的問題，原本的程式無法正常使用 `mp.solutions`。
+
+後來透過查找文件及調整套件版本，改用 MediaPipe Tasks API，並安裝適合的版本 `mediapipe==0.10.35`，成功建立手部與臉部特徵點偵測功能。
+
+**2. 手指與嘴唇的距離判斷**
+
+一開始需要思考如何讓電腦判斷手指是否靠近嘴唇。
+
+我透過 MediaPipe 取得手指指尖及嘴唇特徵點的座標，再利用 NumPy 計算兩者之間的歐幾里得距離，並設定警戒距離，讓系統能夠依照距離變化觸發提醒。
+
+**3. 提醒音效重複播放的問題**
+
+在設計聲音提醒時，如果手指持續停留在警戒範圍內，可能會造成音效不斷重複播放。
+
+因此，我加入狀態判斷，讓系統只在第一次進入警告狀態時播放音效，避免提醒過於頻繁。
+
+**4. 程式整合與除錯**
+
+在整合影像擷取、AI 偵測、距離計算及提醒功能時，也遇到程式縮排及不同功能之間整合的問題。
+
+透過逐步測試各項功能、檢查程式錯誤訊息及重新整理程式結構，最後成功完成整體系統。
+
+### 個人學習成果
+
+這次專案讓我第一次將 AI 電腦視覺技術實際應用在自己的生活情境中。
+
+過去我對 AI 的理解比較偏向使用現成的人工智慧工具，但透過這次實作，我開始了解 AI 模型如何從影像中辨識特徵點，以及如何將模型輸出的資料與 Python 程式結合，進一步完成實際功能。
+
+我也學習到，一個 AI 應用產品不只是讓模型成功辨識資料，更重要的是思考如何將辨識結果轉化為對使用者有幫助的功能。
+
+從最初的構想到實際完成 Webcam 即時偵測、視覺警告及聲音提醒，我更了解 AI 技術與生活需求結合的過程，也提升了自己使用 Python、整合套件及解決程式問題的能力。
+
+未來希望能繼續改善偵測準確度，並加入更多使用者互動功能，讓 FaceGuard 成為更完整的生活習慣提醒工具。
+
+---
+
+## 10. 注意事項（Disclaimer）
+
+FaceGuard 是一項個人 AI 應用實作及生活習慣提醒專案，主要目的為提升使用者對自身行為的覺察，並非醫療診斷或治療工具。
+
+本專案使用 Webcam 進行即時影像辨識，請在使用前確認已取得鏡頭使用權限。
 
 ## Author
 
-Created as a personal AI and computer vision project.
+Created by 113108003 as an individual project for BA5077 – AIoT Product Development Practice.
