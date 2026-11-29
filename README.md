@@ -111,8 +111,14 @@ FaceGuard/
 2. **手部偵測結果：** 展示系統辨識手部特徵點的畫面。
 3. **嘴唇觸碰警告：** 展示手指靠近嘴唇時，系統顯示警告文字的畫面。
 4. **聲音提醒：** 展示系統觸發提醒音效的測試成果。
+### 系統執行畫面
+![System Running](evidence/system_running.png)
 
-相關截圖與展示影片將放置於 `evidence/` 資料夾。
+### 手部特徵點偵測
+![Hand Detection](evidence/hand_detection.png)
+
+### 警告提醒畫面
+![Warning Demo](evidence/warning_demo.png)
 
 ## 8. 與課程內容的關聯（Course Relevance）
 
